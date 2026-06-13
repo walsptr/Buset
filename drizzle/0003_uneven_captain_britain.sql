@@ -1,0 +1,1 @@
+ALTER TABLE "buckets" ALTER COLUMN "default_storage_id" DROP NOT NULL;

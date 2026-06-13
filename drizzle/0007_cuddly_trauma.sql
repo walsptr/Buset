@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "policies_name_unique" ON "policies" USING btree ("name");

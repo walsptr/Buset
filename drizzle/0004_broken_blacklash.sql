@@ -1,0 +1,1 @@
+ALTER TABLE "objects" ALTER COLUMN "uploaded_by" DROP NOT NULL;
