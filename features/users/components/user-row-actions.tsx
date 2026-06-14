@@ -64,7 +64,7 @@ export function UserRowActions({
           <EllipsisVertical />
           <span className="sr-only">User actions</span>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-52 min-w-52">
+        <DropdownMenuContent align="end">
           <DropdownMenuItem onClick={() => openDialog("assign-policy")}>
             <Shield />
             Assign policy

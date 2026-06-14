@@ -7,6 +7,13 @@ import {
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 type StorageOption = {
   id: string;
@@ -63,24 +70,26 @@ export function BucketForm({
             Belum ada storage verified yang siap dipakai bucket.
           </p>
         ) : null}
-        <select
-          id="defaultStorageId"
+        <Select
           name="defaultStorageId"
-          defaultValue={bucket?.defaultStorageId ?? ""}
+          defaultValue={bucket?.defaultStorageId ?? undefined}
           required
           disabled={!hasStorages}
-          className="flex h-9 w-full rounded-4xl border border-input bg-input/30 px-3 py-2 text-sm"
         >
-          <option value="">
-            {hasStorages ? "Pilih default storage" : "Belum ada storage tersedia"}
-          </option>
-          {storages.map((storage) => (
-            <option key={storage.id} value={storage.id}>
-              {storage.name}
-              {storage.title ? ` (${storage.title})` : ""}
-            </option>
-          ))}
-        </select>
+          <SelectTrigger id="defaultStorageId">
+            <SelectValue
+              placeholder={hasStorages ? "Pilih default storage" : "Belum ada storage tersedia"}
+            />
+          </SelectTrigger>
+          <SelectContent>
+            {storages.map((storage) => (
+              <SelectItem key={storage.id} value={storage.id}>
+                {storage.name}
+                {storage.title ? ` (${storage.title})` : ""}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
       <div className="flex flex-wrap gap-3">

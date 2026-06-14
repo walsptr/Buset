@@ -38,6 +38,23 @@ export const deleteApiKeySchema = z.object({
   id: z.uuid("ID API key tidak valid."),
 });
 
+export const generatePresignedUrlSchema = z.object({
+  apiKeyId: z.uuid("API key yang dipilih tidak valid."),
+  secretKey: z.string().min(1, "Secret key wajib diisi."),
+  method: z.enum(["PUT", "GET"], "Method presigned URL tidak valid."),
+  bucket: z.string().trim().min(3, "Nama bucket minimal 3 karakter."),
+  objectKey: z.string().trim().min(1, "Object key wajib diisi."),
+  expiresIn: z
+    .string()
+    .trim()
+    .regex(/^\d+$/, "Durasi expiry harus berupa angka bulat positif.")
+    .transform((value) => Number.parseInt(value, 10))
+    .refine(
+      (value) => Number.isInteger(value) && value >= 1 && value <= 604800,
+      "Durasi expiry harus berada pada rentang 1-604800 detik."
+    ),
+});
+
 export const updateUserStatusSchema = z.object({
   id: z.uuid("ID user tidak valid."),
   isActive: z.enum(["true", "false"]).transform((value) => value === "true"),

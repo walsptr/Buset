@@ -1,6 +1,6 @@
 import { buildDialogHref, isDialogType } from "@/features/shared/dialog-state";
 
-export const API_KEYS_DIALOGS = ["create", "delete"] as const;
+export const API_KEYS_DIALOGS = ["create", "generate-presigned", "delete"] as const;
 
 export type ApiKeysDialogType = (typeof API_KEYS_DIALOGS)[number];
 

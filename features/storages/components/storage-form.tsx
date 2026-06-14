@@ -7,6 +7,13 @@ import {
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 type StorageBotOption = {
   id: string;
@@ -62,27 +69,29 @@ export function StorageForm({
             storage.
           </p>
         ) : null}
-        <select
-          id="botId"
+        <Select
           name="botId"
           defaultValue={storage?.botId}
           required
           disabled={!hasSelectableBots}
-          className="flex h-9 w-full rounded-4xl border border-input bg-input/30 px-3 py-2 text-sm"
         >
-          <option value="">
-            {hasSelectableBots ? "Pilih bot aktif" : "Belum ada bot tersedia"}
-          </option>
-          {bots.map((bot) => (
-            <option
+          <SelectTrigger id="botId">
+            <SelectValue
+              placeholder={hasSelectableBots ? "Pilih bot aktif" : "Belum ada bot tersedia"}
+            />
+          </SelectTrigger>
+          <SelectContent>
+            {bots.map((bot) => (
+              <SelectItem
               key={bot.id}
               value={bot.id}
               disabled={bot.status !== "active" && bot.id !== storage?.botId}
-            >
+              >
               {bot.name} ({bot.status})
-            </option>
-          ))}
-        </select>
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
       <div className="space-y-2">
@@ -98,20 +107,22 @@ export function StorageForm({
 
       <div className="space-y-2">
         <Label htmlFor="type">Type</Label>
-        <select
-          id="type"
+        <Select
           name="type"
           defaultValue={storage?.type}
           required
-          className="flex h-9 w-full rounded-4xl border border-input bg-input/30 px-3 py-2 text-sm"
         >
-          <option value="">Pilih tipe storage</option>
-          {storageTypes.map((type) => (
-            <option key={type.value} value={type.value}>
-              {type.label}
-            </option>
-          ))}
-        </select>
+          <SelectTrigger id="type">
+            <SelectValue placeholder="Pilih tipe storage" />
+          </SelectTrigger>
+          <SelectContent>
+            {storageTypes.map((type) => (
+              <SelectItem key={type.value} value={type.value}>
+                {type.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
       <div className="flex flex-wrap gap-3">

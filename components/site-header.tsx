@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 
 import { routeTitles } from "@/lib/navigation";
 import { ModeToggle } from "@/components/mode-toggle";
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 

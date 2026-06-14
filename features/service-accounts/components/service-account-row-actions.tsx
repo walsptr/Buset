@@ -48,7 +48,7 @@ export function ServiceAccountRowActions({
           <EllipsisVertical />
           <span className="sr-only">Service account actions</span>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-52 min-w-52">
+        <DropdownMenuContent align="end">
           <DropdownMenuItem onClick={() => openDialog("manage-policies")}>
             <Shield />
             Policies

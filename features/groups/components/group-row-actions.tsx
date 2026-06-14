@@ -48,7 +48,7 @@ export function GroupRowActions({
           <EllipsisVertical />
           <span className="sr-only">Group actions</span>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-52 min-w-52">
+        <DropdownMenuContent align="end">
           <DropdownMenuItem onClick={() => openDialog("manage-members")}>
             <Users />
             Members

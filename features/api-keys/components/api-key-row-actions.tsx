@@ -42,7 +42,7 @@ export function ApiKeyRowActions({
           <EllipsisVertical />
           <span className="sr-only">API key actions</span>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-48 min-w-48">
+        <DropdownMenuContent align="end">
           <DropdownMenuItem onClick={() => statusFormRef.current?.requestSubmit()}>
             <ToggleLeft />
             {apiKey.isActive ? "Deactivate" : "Activate"}

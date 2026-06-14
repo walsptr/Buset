@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { useRouter } from "next/navigation";
 
 import {
@@ -41,6 +42,7 @@ export function NavUser({
 }>) {
   const { isMobile } = useSidebar();
   const router = useRouter();
+  const logoutFormRef = useRef<HTMLFormElement>(null);
 
   return (
     <SidebarMenu>
@@ -89,15 +91,11 @@ export function NavUser({
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <form action={logoutAction}>
-              <button
-                type="submit"
-                className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm outline-hidden transition-colors hover:bg-accent hover:text-accent-foreground"
-              >
-                <LogOutIcon className="size-4" />
-                Logout
-              </button>
-            </form>
+            <form ref={logoutFormRef} action={logoutAction} className="hidden" />
+            <DropdownMenuItem onClick={() => logoutFormRef.current?.requestSubmit()}>
+              <LogOutIcon />
+              Logout
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>

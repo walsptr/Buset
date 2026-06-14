@@ -3,7 +3,10 @@ import { cookies } from "next/headers";
 import { ApiKeysPage } from "@/features/api-keys/components/api-keys-page";
 import { isApiKeysDialogType } from "@/features/api-keys/components/api-keys-dialog-state";
 import { getCurrentDashboardUser } from "@/lib/auth/session";
-import { GENERATED_API_KEY_COOKIE } from "@/lib/identity/constants";
+import {
+  GENERATED_API_KEY_COOKIE,
+  GENERATED_PRESIGNED_URL_COOKIE,
+} from "@/lib/identity/constants";
 import { GLOBAL_RESOURCE, PERMISSION_ACTIONS } from "@/lib/permissions/constants";
 import { listApiKeys } from "@/repositories/api-key-repository";
 import { listServiceAccounts } from "@/repositories/service-account-repository";
@@ -43,6 +46,54 @@ function parseGeneratedCredential(rawValue?: string) {
   }
 }
 
+function parseGeneratedPresignedUrl(rawValue?: string) {
+  if (!rawValue) {
+    return undefined;
+  }
+
+  try {
+    const parsed = JSON.parse(rawValue) as {
+      apiKeyId?: string;
+      accessKey?: string;
+      method?: "PUT" | "GET";
+      bucket?: string;
+      objectKey?: string;
+      expiresIn?: number;
+      expiresAt?: string;
+      url?: string;
+      curlCommand?: string;
+    };
+
+    if (
+      !parsed.apiKeyId ||
+      !parsed.accessKey ||
+      !parsed.method ||
+      !parsed.bucket ||
+      !parsed.objectKey ||
+      typeof parsed.expiresIn !== "number" ||
+      !parsed.expiresAt ||
+      !parsed.url ||
+      !parsed.curlCommand
+    ) {
+      return undefined;
+    }
+
+    return {
+      apiKeyId: parsed.apiKeyId,
+      accessKey: parsed.accessKey,
+      method: parsed.method,
+      bucket: parsed.bucket,
+      objectKey: parsed.objectKey,
+      expiresIn: parsed.expiresIn,
+      expiresAt: parsed.expiresAt,
+      url: parsed.url,
+      curlCommand: parsed.curlCommand,
+    };
+  } catch {
+    return undefined;
+  }
+}
+
 export default async function ApiKeysSettingsPage({
   searchParams,
 }: Readonly<{
@@ -57,6 +108,9 @@ export default async function ApiKeysSettingsPage({
   const generatedCredential = parseGeneratedCredential(
     cookieStore.get(GENERATED_API_KEY_COOKIE)?.value
   );
+  const generatedPresignedUrl = parseGeneratedPresignedUrl(
+    cookieStore.get(GENERATED_PRESIGNED_URL_COOKIE)?.value
+  );
   const actor = await getCurrentDashboardUser();
 
   if (!actor) {
@@ -65,6 +119,7 @@ export default async function ApiKeysSettingsPage({
         serviceAccounts={[]}
         apiKeys={[]}
         generatedCredential={generatedCredential}
+        generatedPresignedUrl={generatedPresignedUrl}
         pageError="Sesi user tidak ditemukan."
       />
     );
@@ -109,6 +164,7 @@ export default async function ApiKeysSettingsPage({
         createdAt: item.createdAt,
       }))}
       generatedCredential={generatedCredential}
+      generatedPresignedUrl={generatedPresignedUrl}
       message={message}
       error={error}
       pageError={pageError}

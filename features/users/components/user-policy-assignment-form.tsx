@@ -1,6 +1,13 @@
 import { assignUserPolicyAction, unassignUserPolicyAction } from "@/app/(dashboard)/settings/users/actions";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 type UserOption = {
   id: string;
@@ -31,6 +38,10 @@ export function UserPolicyAssignmentForm({
   const availablePolicies = policies.filter(
     (policy) => !assignments.some((assignment) => assignment.policyId === policy.id)
   );
+  const policyItems = availablePolicies.map((policy) => ({
+    value: policy.id,
+    label: policy.name,
+  }));
 
   return (
     <div className="space-y-4">
@@ -39,26 +50,31 @@ export function UserPolicyAssignmentForm({
 
         <div className="space-y-2">
           <Label htmlFor="policyId">Policy</Label>
-          <select
-            id="policyId"
+          <Select
             name="policyId"
             required
             disabled={!user || availablePolicies.length === 0}
-            className="flex h-9 w-full rounded-4xl border border-input bg-input/30 px-3 py-2 text-sm"
+            items={policyItems}
           >
-            <option value="">
-              {!user
-                ? "Pilih user terlebih dahulu"
-                : availablePolicies.length === 0
-                  ? "Semua policy sudah terpasang"
-                  : "Pilih policy"}
-            </option>
-            {availablePolicies.map((policy) => (
-              <option key={policy.id} value={policy.id}>
-                {policy.name}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger id="policyId">
+              <SelectValue
+                placeholder={
+                  !user
+                    ? "Pilih user terlebih dahulu"
+                    : availablePolicies.length === 0
+                      ? "Semua policy sudah terpasang"
+                      : "Pilih policy"
+                }
+              />
+            </SelectTrigger>
+            <SelectContent>
+              {availablePolicies.map((policy) => (
+                <SelectItem key={policy.id} value={policy.id}>
+                  {policy.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
 
         <Button type="submit" disabled={!user || availablePolicies.length === 0}>

@@ -40,7 +40,7 @@ export function ObjectRowActions({
           <EllipsisVertical />
           <span className="sr-only">Object actions</span>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-48 min-w-48">
+        <DropdownMenuContent align="end">
           <DropdownMenuItem onClick={() => downloadFormRef.current?.requestSubmit()}>
             <Download />
             Download

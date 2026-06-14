@@ -7,6 +7,13 @@ import {
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 type EditableServiceAccount = {
   id: string;
@@ -52,15 +59,18 @@ export function ServiceAccountForm({
 
       <div className="space-y-2">
         <Label htmlFor="isActive">Status</Label>
-        <select
-          id="isActive"
+        <Select
           name="isActive"
           defaultValue={String(serviceAccount?.isActive ?? true)}
-          className="flex h-9 w-full rounded-4xl border border-input bg-input/30 px-3 py-2 text-sm"
         >
-          <option value="true">Active</option>
-          <option value="false">Inactive</option>
-        </select>
+          <SelectTrigger id="isActive">
+            <SelectValue placeholder="Pilih status service account" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="true">Active</SelectItem>
+            <SelectItem value="false">Inactive</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
 
       <div className="flex flex-wrap gap-3">

@@ -3,14 +3,17 @@
 import { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { type ColumnDef } from "@tanstack/react-table";
-import { Plus, Search } from "lucide-react";
+import { KeyRound, Plus, Search } from "lucide-react";
 
 import { DataTable } from "@/components/data-table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { CreateApiKeyDialog } from "@/features/api-keys/components/api-key-dialogs";
+import {
+  CreateApiKeyDialog,
+  GeneratePresignedUrlDialog,
+} from "@/features/api-keys/components/api-key-dialogs";
 import {
   buildApiKeysDialogHref,
   type ApiKeysDialogType,
@@ -33,6 +36,18 @@ type ServiceAccountOption = {
   isActive: boolean;
 };
 
+type GeneratedPresignedUrl = {
+  apiKeyId: string;
+  accessKey: string;
+  method: "PUT" | "GET";
+  bucket: string;
+  objectKey: string;
+  expiresIn: number;
+  expiresAt: string;
+  url: string;
+  curlCommand: string;
+};
+
 function formatDate(value: Date) {
   return new Intl.DateTimeFormat("id-ID", {
     dateStyle: "medium",
@@ -44,10 +59,12 @@ export function ApiKeysTable({
   apiKeys,
   serviceAccounts,
   activeDialog,
+  generatedPresignedUrl,
 }: Readonly<{
   apiKeys: ApiKeyRow[];
   serviceAccounts: ServiceAccountOption[];
   activeDialog?: ApiKeysDialogType;
+  generatedPresignedUrl?: GeneratedPresignedUrl;
 }>) {
   const router = useRouter();
   const pathname = usePathname();
@@ -67,6 +84,15 @@ export function ApiKeysTable({
     router.push(
       buildApiKeysDialogHref(pathname, new URLSearchParams(searchParams.toString()), {
         dialog: "create",
+      }),
+      { scroll: false }
+    );
+  }
+
+  function openGenerateDialog() {
+    router.push(
+      buildApiKeysDialogHref(pathname, new URLSearchParams(searchParams.toString()), {
+        dialog: "generate-presigned",
       }),
       { scroll: false }
     );
@@ -143,6 +169,10 @@ export function ApiKeysTable({
                   className="pl-9"
                 />
               </div>
+              <Button type="button" variant="outline" onClick={openGenerateDialog}>
+                <KeyRound />
+                Presigned URL
+              </Button>
               <Button type="button" onClick={openCreateDialog}>
                 <Plus />
                 Create
@@ -161,6 +191,11 @@ export function ApiKeysTable({
       </Card>
 
       <CreateApiKeyDialog open={activeDialog === "create"} serviceAccounts={serviceAccounts} />
+      <GeneratePresignedUrlDialog
+        open={activeDialog === "generate-presigned"}
+        apiKeys={apiKeys}
+        generatedPresignedUrl={generatedPresignedUrl}
+      />
     </>
   );
 }

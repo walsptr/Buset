@@ -48,7 +48,7 @@ export function BucketRowActions({
           <EllipsisVertical />
           <span className="sr-only">Bucket actions</span>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-52 min-w-52">
+        <DropdownMenuContent align="end">
           <DropdownMenuItem onClick={() => openDialog("manage-objects")}>
             <FolderOpen />
             Explorer

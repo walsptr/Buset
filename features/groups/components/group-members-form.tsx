@@ -1,6 +1,13 @@
 import { addGroupMemberAction, removeGroupMemberAction } from "@/app/(dashboard)/settings/groups/actions";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 type GroupOption = {
   id: string;
@@ -39,26 +46,30 @@ export function GroupMembersForm({
         <input type="hidden" name="groupId" value={group?.id ?? ""} />
         <div className="space-y-2">
           <Label htmlFor="userId">User</Label>
-          <select
-            id="userId"
+          <Select
             name="userId"
             required
             disabled={!group || availableUsers.length === 0}
-            className="flex h-9 w-full rounded-4xl border border-input bg-input/30 px-3 py-2 text-sm"
           >
-            <option value="">
-              {!group
-                ? "Pilih group terlebih dahulu"
-                : availableUsers.length === 0
-                  ? "Semua user sudah menjadi member"
-                  : "Pilih user"}
-            </option>
-            {availableUsers.map((user) => (
-              <option key={user.id} value={user.id}>
-                {user.email} ({user.username})
-              </option>
-            ))}
-          </select>
+            <SelectTrigger id="userId">
+              <SelectValue
+                placeholder={
+                  !group
+                    ? "Pilih group terlebih dahulu"
+                    : availableUsers.length === 0
+                      ? "Semua user sudah menjadi member"
+                      : "Pilih user"
+                }
+              />
+            </SelectTrigger>
+            <SelectContent>
+              {availableUsers.map((user) => (
+                <SelectItem key={user.id} value={user.id}>
+                  {user.email} ({user.username})
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
         <Button type="submit" disabled={!group || availableUsers.length === 0}>
           Tambah member

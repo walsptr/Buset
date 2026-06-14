@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRightIcon, ShieldCheckIcon } from "lucide-react";
 import { redirect } from "next/navigation";

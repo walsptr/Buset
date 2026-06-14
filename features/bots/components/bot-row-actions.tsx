@@ -53,7 +53,7 @@ export function BotRowActions({
           <EllipsisVertical />
           <span className="sr-only">Bot actions</span>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-48 min-w-48">
+        <DropdownMenuContent align="end">
           <DropdownMenuItem onClick={openEditDialog}>
             <Pencil />
             Edit

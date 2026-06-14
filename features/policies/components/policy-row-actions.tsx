@@ -48,7 +48,7 @@ export function PolicyRowActions({
           <EllipsisVertical />
           <span className="sr-only">Policy actions</span>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-44 min-w-44">
+        <DropdownMenuContent align="end">
           <DropdownMenuItem onClick={openEditDialog}>
             <Pencil />
             Edit

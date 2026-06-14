@@ -38,6 +38,18 @@ type GeneratedCredential = {
   secretKey: string;
 };
 
+type GeneratedPresignedUrl = {
+  apiKeyId: string;
+  accessKey: string;
+  method: "PUT" | "GET";
+  bucket: string;
+  objectKey: string;
+  expiresIn: number;
+  expiresAt: string;
+  url: string;
+  curlCommand: string;
+};
+
 function GeneratedCredentialDialog({
   credential,
 }: Readonly<{
@@ -101,6 +113,7 @@ export function ApiKeysPage({
   apiKeys,
   activeDialog,
   generatedCredential,
+  generatedPresignedUrl,
   message,
   error,
   pageError,
@@ -109,6 +122,7 @@ export function ApiKeysPage({
   apiKeys: ApiKeyRow[];
   activeDialog?: ApiKeysDialogType;
   generatedCredential?: GeneratedCredential;
+  generatedPresignedUrl?: GeneratedPresignedUrl;
   message?: string;
   error?: string;
   pageError?: string;
@@ -133,6 +147,7 @@ export function ApiKeysPage({
         apiKeys={apiKeys}
         serviceAccounts={serviceAccounts}
         activeDialog={activeDialog}
+        generatedPresignedUrl={generatedPresignedUrl}
       />
     </div>
   );
