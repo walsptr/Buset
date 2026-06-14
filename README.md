@@ -2,7 +2,7 @@
   <img src="public/logo.png" alt="Buset logo" width="140" />
 </p>
 
-<h1 align="center">Buset</h1>
+<h1 align="center">Buset (Bucket S3 Telegram)</h1>
 
 <p align="center">
   <strong>Open source S3-compatible object storage powered by Telegram.</strong>
